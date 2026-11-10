@@ -139,7 +139,7 @@ coverageItems.push({
     swapDate: null,
     value: 200,
     status: 'scheduled',
-    info: 'Cobertura do dia 2026-11-07'
+    info: 'Cobertura com um nome um pouco maior'
 })
 
 const ITEMS = [...danielItems, ...coverageItems]

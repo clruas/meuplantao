@@ -8,6 +8,7 @@ import { CalendarMonthGrid } from "../components/calendarMonthGrid";
 import { CalendarWeekGrid } from "../components/calendarWeekGrid";
 import '../store/useAppStore.ts'
 import { useCalendarRange } from "../hooks/useCalendarRange.ts";
+import { DayDetailSheet } from "../components/dayDetailSheet.tsx";
 
 interface Period {
     start: Date
@@ -58,7 +59,7 @@ export function CalendarPage(){
     //console.log(viewMode)
     //console.log(toISODate(referenceDate))
     //console.log(period)
-    console.clear()
+    //console.clear()
     //console.log(days)
     //console.log(days, selectedDate, selectedDay)
     //console.log(selectedDate, selectedDay)
@@ -83,8 +84,7 @@ export function CalendarPage(){
             <div>Rodape</div>
         </Page.Footer>
         {selectedDay  && (
-            //<DayDetailSheet day={selectedDay} onClose={e=>setSelectedDate(null)} />
-            <div>detalhes</div>
+            <DayDetailSheet day={selectedDay} onClose={e=>setSelectedDate(null)} />
         )}
     </Page>
 }
