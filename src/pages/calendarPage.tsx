@@ -81,7 +81,7 @@ export function CalendarPage(){
             }
         </Page.Body>
         <Page.Footer>
-            <div>Rodape</div>
+            <div className="p-2">Rodape</div>
         </Page.Footer>
         {selectedDay  && (
             <DayDetailSheet day={selectedDay} onClose={e=>setSelectedDate(null)} />

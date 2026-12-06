@@ -1,5 +1,6 @@
-import { isBefore, isEqual } from "date-fns"
+import { eachDayOfInterval, isBefore, isEqual } from "date-fns"
 import { create } from "zustand"
+import { format } from "../utils/dateHelpers"
 
 type Service = any
 type ServiceItem = any
@@ -26,17 +27,31 @@ const SERVICES: Service[] = [
   },
 ];
 
-const DANIEL_DATES = [
-  //'2026-10-01', '2026-10-03', '2026-10-05', '2026-10-07', '2026-10-09',
-  '2026-10-01', '2026-10-03',
-  '2026-10-11', '2026-10-13', '2026-10-15', '2026-10-17', '2026-10-19',
-  //'2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-10-29',
-  '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-29',
-  '2026-10-31', '2026-11-02', '2026-11-04', '2026-11-06', 
-  '2026-11-08', '2026-11-10', '2026-11-12', '2026-11-14', 
-  '2026-11-16', '2026-11-18', '2026-11-20', '2026-11-22', 
-  '2026-11-24', '2026-11-26', '2026-11-28', '2026-11-30', 
-];
+// const DANIEL_DATES = [
+//   //'2026-10-01', '2026-10-03', '2026-10-05', '2026-10-07', '2026-10-09',
+//   '2026-10-01', '2026-10-03',
+//   '2026-10-11', '2026-10-13', '2026-10-15', '2026-10-17', '2026-10-19',
+//   //'2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-10-29',
+//   '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-29',
+//   '2026-10-31', '2026-11-02', '2026-11-04', '2026-11-06', 
+//   '2026-11-08', '2026-11-10', '2026-11-12', '2026-11-14', 
+//   '2026-11-16', '2026-11-18', '2026-11-20', '2026-11-22', 
+//   '2026-11-24', '2026-11-26', '2026-11-28', '2026-11-30', 
+// ];
+
+console.clear()
+
+/*
+console.log(
+    eachDayOfInterval({ start: new Date(2026, 9, 1), end: new Date(2027, 1, 1) })
+    .filter((date, idx) => (idx % 2 == 0))
+    .map(date => format(date, 'y-MM-dd'))
+)
+*/
+
+const DANIEL_DATES = eachDayOfInterval({ start: new Date(2026, 9, 1), end: new Date(2027, 1, 1) })
+    .filter((date, idx) => (idx % 2 == 0))
+    .map(date => format(date, 'y-MM-dd'))
 
 const danielItems: ServiceItem[] = DANIEL_DATES.map((date) => ({
   id: `i-s1-${date}`,
@@ -50,6 +65,76 @@ const danielItems: ServiceItem[] = DANIEL_DATES.map((date) => ({
   info: '',
 }));
 
+const coverageItems = [
+    {
+        id: `i-cov-2026-12-04`,
+        serviceId: null, // cobertura avulsa, sem serviço
+        type: 'swap',
+        date: '2026-12-05',
+        period: 'day',
+        swapDate: null,
+        value: 200,
+        status: 'scheduled',
+        info: 'Cobertura saida de Emily'
+    },
+    {
+        id: `i-cov-2026-12-10`,
+        serviceId: null, // cobertura avulsa, sem serviço
+        type: 'coverage',
+        date: '2026-12-10',
+        period: 'night',
+        swapDate: null,
+        value: 200,
+        status: 'absence',
+        info: 'Cobertura saida de Emily que tem um texto grande'
+    },
+    {
+        id: `i-cov-2026-12-16`,
+        serviceId: null, // cobertura avulsa, sem serviço
+        type: 'coverage',
+        date: '2026-12-16',
+        period: 'night',
+        swapDate: null,
+        value: 200,
+        status: 'pause',
+        info: 'Cobertura saida de Emily'
+    },
+    {
+        id: `i-cov-2026-12-22`,
+        serviceId: null, // cobertura avulsa, sem serviço
+        type: 'coverage',
+        date: '2026-12-22',
+        period: 'night',
+        swapDate: null,
+        value: 200,
+        status: 'hospital',
+        info: 'Cobertura saida de Emily'
+    },
+    {
+        id: `i-cov-2026-12-28`,
+        serviceId: null, // cobertura avulsa, sem serviço
+        type: 'coverage',
+        date: '2026-12-28',
+        period: 'night',
+        swapDate: null,
+        value: 200,
+        status: 'completed',
+        info: 'Cobertura saida de Emily'
+    },
+    {
+        id: `i-cov-2027-01-03`,
+        serviceId: null, // cobertura avulsa, sem serviço
+        type: 'coverage',
+        date: '2027-01-03',
+        period: 'night',
+        swapDate: null,
+        value: 200,
+        status: 'scheduled',
+        info: 'Cobertura saida de Emily'
+    },
+]
+
+/*
 danielItems.push(
 {
     id: `i-cov-2026-10-05`,
@@ -117,7 +202,7 @@ coverageItems.push({
     swapDate: null,
     value: 200,
     status: 'completed',
-    info: 'Cobertura do dia 2026-11-01'
+    info: 'Cobertura Emily'
 },
 {
     id: `i-cov-2026-10-28`,
@@ -141,6 +226,7 @@ coverageItems.push({
     status: 'scheduled',
     info: 'Cobertura com um nome um pouco maior'
 })
+*/
 
 const ITEMS = [...danielItems, ...coverageItems]
 
