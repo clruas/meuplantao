@@ -51,7 +51,7 @@ function ServiceList({ day, onClickItem }){
             <div className="text-3xl font-bold">{format(day.date, 'dd/MM/y')}</div>
         </div>
         <div className="flex flex-col gap-1 my-3">
-            {day.items.map((item, idx) => <DetailDisplay item={item} onEdit={onClickItem} />)}
+            {day.items.map((item, idx) => <DetailDisplay key={idx} item={item} onEdit={onClickItem} />)}
             {day.items.length == 0 && <div className="text-mist-300 flex items-center justify-center">Sem eventos</div>}
         </div>
         <div className="flex flex-col justify-center gap-1.5">
@@ -63,8 +63,7 @@ function ServiceList({ day, onClickItem }){
 
 export function DayDetailSheet({ day, onClose }){
     const count = day.items.length
-    //flex flex-col gap-4 py-2 px-3
-    function handleEdit(item){
+     function handleEdit(item){
         console.log('MEU ITEM', item)
     }
     return <>
@@ -77,31 +76,3 @@ export function DayDetailSheet({ day, onClose }){
         </div>
     </>
 }
-
-/*
-<div className="">
-    <div className="flex">
-        <div className="flex-1 uppercase font-black text-lg text-mist-600">Novo plantao</div>
-        <X className="text-mist-500" />
-    </div>
-    <div className="flex flex-col gap-1">
-        <Input label="Descrição" />
-        <Input type="date" label="Data de início" />
-        <div className="flex-1 flex gap-1">
-            <div className="flex-1 flex items-center gap-2 bg-mist-200 p-3 uppercase rounded-sm text-mauve-400 border border-mist-300">
-                <Sun />
-                <span>Dia</span>
-            </div>
-            <div className="flex-1 flex items-center gap-2 bg-mist-200 p-3 uppercase rounded-sm text-mauve-400 border border-mist-300">
-                <Moon />
-                <span>noite</span>
-            </div>
-        </div>
-        <Input type="number" label="Valor" />
-    </div>                
-    <div className="flex justify-center gap-2">
-        <Button className="flex-1">Salvar</Button>
-        <Button primary className="">Cancelar</Button>
-    </div>
-</div>
-*/
